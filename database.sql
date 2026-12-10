@@ -1,3 +1,4 @@
+
 SET NAMES utf8mb4;
 
 CREATE TABLE IF NOT EXISTS `users` (
@@ -46,9 +47,9 @@ CREATE TABLE IF NOT EXISTS `inquiries` (
   CONSTRAINT `inquiries_car_fk` FOREIGN KEY (`car_id`) REFERENCES `cars` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO `cars` (`brand`,`model`,`year`,`price`,`mileage`,`transmission`,`fuel`,`image_url`,`description`,`featured`)
+INSERT INTO `cars` (`brand`,`model`,`year`,`price`,`mileage`,`transmission`,`fuel`,`image_url`,`description`,`featured
 SELECT * FROM (
-  SELECT 'Mercedes-Benz' AS `brand`, 'C-Class 220d' AS `model`, 2021 AS `year`, 28900 AS `price`, 68000 AS `mileage`, 'Automatik' AS `transmission`, 'Diesel' AS `fuel`, 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1000&q=82' AS `image_url`, 'Automjet i përzgjedhur dhe i kontrolluar nga ekipi i Auto-Ylli. Në gjendje shumë të mirë, me dokumentacion të rregullt dhe gati për pronarin e ri.' AS `description`, 1 AS `featured` UNION ALL
+  SELECT 'Mercedes-Benz','C-Class 220d',2021,28900,68000,'Automatik','Diesel','https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1000&q=82','Automjet i përzgjedhur dhe i kontrolluar nga ekipi i Auto-Ylli. Në gjendje shumë të mirë, me dokumentacion të rregullt dhe gati për pronarin e ri.',1 UNION ALL
   SELECT 'Mercedes-Benz','E-Class 220d',2022,42900,45000,'Automatik','Diesel','https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1000&q=82','Automjet i përzgjedhur dhe i kontrolluar nga ekipi i Auto-Ylli. Në gjendje shumë të mirë, me dokumentacion të rregullt dhe gati për pronarin e ri.',0 UNION ALL
   SELECT 'Mercedes-Benz','GLC 300',2021,39900,57000,'Automatik','Benzinë','https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1000&q=82','Automjet i përzgjedhur dhe i kontrolluar nga ekipi i Auto-Ylli. Në gjendje shumë të mirë, me dokumentacion të rregullt dhe gati për pronarin e ri.',0 UNION ALL
   SELECT 'BMW','320d M Sport',2022,34500,52000,'Automatik','Diesel','https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=82','Automjet i përzgjedhur dhe i kontrolluar nga ekipi i Auto-Ylli. Në gjendje shumë të mirë, me dokumentacion të rregullt dhe gati për pronarin e ri.',0 UNION ALL

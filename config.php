@@ -6,28 +6,28 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-const DB_HOST = '127.0.0.1';
-// Match the database already created in phpMyAdmin (the name contains a hyphen).
-const DB_NAME = 'auto-ylli';
-const DB_USER = 'root';
-const DB_PASS = '';
+define('DB_HOST', getenv('DB_HOST') ?: 'db.fr-roub1.bengt.wasmernet.com');
+define('DB_PORT', getenv('DB_PORT') ?: '20184');
+define('DB_NAME', getenv('DB_NAME') ?: 'db_3774dcbf');
+define('DB_USER', getenv('DB_USERNAME') ?: 'user_bd284427');
+define('DB_PASS', getenv('DB_PASSWORD') ?: 'pw_NlzlkshIrNhEcbx8E3cA18zZfE2ivUax');
 const APP_NAME = 'Auto-Ylli';
 
 function db(): PDO {
     static $pdo;
     if (!$pdo) {
         try {
-            $pdo = new PDO('mysql:host='.DB_HOST.';dbname='.DB_NAME.';charset=utf8mb4', DB_USER, DB_PASS, [
+            $dsn = 'mysql:host='.DB_HOST.';port='.DB_PORT.';dbname='.DB_NAME.';charset=utf8mb4';
+            $pdo = new PDO($dsn, DB_USER, DB_PASS, [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES => false,
             ]);
         } catch (PDOException $exception) {
-            // First visit on a fresh Laragon setup: send the user through the installer.
             $mysqlError = (int)($exception->errorInfo[1] ?? 0);
             if (($exception->getCode() === '1049' || $mysqlError === 1049) && basename($_SERVER['PHP_SELF'] ?? '') !== 'install.php') {
-                // Create the empty schema as well, so the installer can continue on first run.
-                $server = new PDO('mysql:host='.DB_HOST.';charset=utf8mb4', DB_USER, DB_PASS, [
+                $serverDsn = 'mysql:host='.DB_HOST.';port='.DB_PORT.';charset=utf8mb4';
+                $server = new PDO($serverDsn, DB_USER, DB_PASS, [
                     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                 ]);
                 $server->exec('CREATE DATABASE IF NOT EXISTS `'.DB_NAME.'` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');
